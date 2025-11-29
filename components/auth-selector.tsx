@@ -1,24 +1,31 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Leaf, Warehouse, ShieldCheck } from "lucide-react"
-import type { UserRole } from "@/lib/mockData"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Leaf, Warehouse, ShieldCheck } from "lucide-react";
+import type { UserRole } from "@/lib/mockData";
 
 interface AuthSelectorProps {
-  onSelectRole: (role: UserRole) => void
+  onSelectRole: (role: UserRole) => void;
 }
 
 export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
-  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null)
+  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
 
   const roles = [
     {
       role: "producer" as UserRole,
       title: "Produtor Rural",
-      description: "Acesse o portal de solicitações e gerencie suas demandas do campo",
+      description:
+        "Acesse o portal de solicitações e gerencie suas demandas do campo",
       icon: Leaf,
       badge: "PRODUTOR",
     },
@@ -36,7 +43,7 @@ export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
       icon: ShieldCheck,
       badge: "ADMIN",
     },
-  ]
+  ];
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
@@ -44,12 +51,17 @@ export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center gap-3 mb-6">
             <div className="w-16 h-16 bg-primary rounded-lg flex items-center justify-center">
-              <Leaf className="w-10 h-10 text-primary-foreground" strokeWidth={2.5} />
+              <Leaf
+                className="w-10 h-10 text-primary-foreground"
+                strokeWidth={2.5}
+              />
             </div>
             <div className="text-left">
-              <h1 className="text-4xl font-bold text-foreground tracking-tight">Visão Agro</h1>
+              <h1 className="text-4xl font-bold text-foreground tracking-tight">
+                Visão Agro
+              </h1>
               <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">
-                Plataforma de Pregão Digital
+                Plataforma de Licitações para o Agronegócio
               </p>
             </div>
           </div>
@@ -88,17 +100,28 @@ export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
                     }`}
                   >
                     <Icon
-                      className={`w-7 h-7 ${selectedRole === role ? "text-primary-foreground" : "text-foreground/70"}`}
+                      className={`w-7 h-7 ${
+                        selectedRole === role
+                          ? "text-primary-foreground"
+                          : "text-foreground/70"
+                      }`}
                       strokeWidth={2.5}
                     />
                   </div>
-                  <Badge variant="secondary" className="text-xs font-semibold uppercase tracking-wide">
+                  <Badge
+                    variant="secondary"
+                    className="text-xs font-semibold uppercase tracking-wide"
+                  >
                     {badge}
                   </Badge>
                 </div>
                 <div>
-                  <CardTitle className="text-xl font-bold mb-2">{title}</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed">{description}</CardDescription>
+                  <CardTitle className="text-xl font-bold mb-2">
+                    {title}
+                  </CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
+                    {description}
+                  </CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="pt-0">
@@ -107,8 +130,8 @@ export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
                   size="lg"
                   variant={selectedRole === role ? "default" : "outline"}
                   onClick={(e) => {
-                    e.stopPropagation()
-                    onSelectRole(role)
+                    e.stopPropagation();
+                    onSelectRole(role);
                   }}
                 >
                   Acessar Portal
@@ -119,12 +142,14 @@ export function AuthSelector({ onSelectRole }: AuthSelectorProps) {
         </div>
 
         <div className="mt-12 text-center space-y-2">
-          <p className="text-sm text-muted-foreground">Sistema MVP em ambiente de demonstração</p>
+          <p className="text-sm text-muted-foreground">
+            Sistema MVP em ambiente de demonstração
+          </p>
           <p className="text-xs text-muted-foreground/70">
             Versão 1.0.0 | © 2025 Visão Agro - Todos os direitos reservados
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }
